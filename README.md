@@ -1,6 +1,6 @@
 # platform-infrastructure
 
-Central platform repo for the **Acme Cloud** microservices project — Terraform, CI/CD, and cluster config for all application services.
+Central platform repo for the **Acme Cloud** microservices project — Terragrunt, CI/CD, and cluster config for all application services.
 
 ## Documentation — start here
 
@@ -22,7 +22,7 @@ We have 4 docs now, each answering a different question. Read in this order the 
 
 | Repo | Purpose | Status |
 |---|---|---|
-| [`platform-infrastructure`](.) | Terraform, Helm, reusable CI/CD workflow | ✅ complete |
+| [`platform-infrastructure`](.) | Terragrunt, Helm, reusable CI/CD workflow | ✅ complete |
 | [`frontend-service`](https://github.com/acme-cloud-platform/frontend-service) | React app | ✅ deployed |
 | [`backend-service`](https://github.com/acme-cloud-platform/backend-service) | FastAPI app | ✅ deployed |
 | [`notification-service`](https://github.com/acme-cloud-platform/notification-service) | Worker service | ✅ deployed |
@@ -60,7 +60,7 @@ Each service repo owns: source code, Dockerfile, Helm values, and a workflow fil
 Update the checkbox as each phase completes. This is our single source of truth for where the build stands. Full detail on what each completed phase built and how it connects lives right below this tracker.
 
 - [✅] **Phase 1 — GitHub org + 4 repos created**
-- [✅] **Phase 2 — VPC/networking Terraform** (VPC, public/private subnets, IGW, NAT Gateway)
+- [✅] **Phase 2 — VPC/networking Terragrunt** (VPC, public/private subnets, IGW, NAT Gateway)
 - [✅] **Phase 3 — EKS cluster + managed node group**
 - [✅] **Phase 4 — ECR repos + RDS (private subnet)**
 - [✅] **Phase 5 — IAM OIDC provider for GitHub Actions (no static keys)**
