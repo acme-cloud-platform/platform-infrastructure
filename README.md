@@ -87,11 +87,11 @@ Diagrams use Mermaid — render natively on GitHub.
 
 ```mermaid
 graph LR
-    ORG[GitHub Org: acme-cloud-platform]
-    ORG --> R1[platform-infrastructure]
-    ORG --> R2[frontend-service]
-    ORG --> R3[backend-service]
-    ORG --> R4[notification-service]
+    ORG["GitHub Org: acme-cloud-platform"]
+    ORG --> R1["platform-infrastructure"]
+    ORG --> R2["frontend-service"]
+    ORG --> R3["backend-service"]
+    ORG --> R4["notification-service"]
 ```
 
 ### Phase 2 — VPC / Networking
@@ -114,19 +114,16 @@ graph LR
 
 ```mermaid
 graph TB
+    Internet(("Internet"))
+    IGW["Internet Gateway"]
     subgraph VPC["VPC 10.0.0.0/16"]
-        subgraph PubA["Public Subnet 10.0.0.0/24 (1a)"]
-        end
-        subgraph PubB["Public Subnet 10.0.1.0/24 (1b)"]
-        end
-        subgraph PrivA["Private Subnet 10.0.10.0/24 (1a)"]
-        end
-        subgraph PrivB["Private Subnet 10.0.11.0/24 (1b)"]
-        end
-        IGW[Internet Gateway]
-        NAT[NAT Gateway]
+        PubA["Public Subnet 10.0.0.0/24 - 1a"]
+        PubB["Public Subnet 10.0.1.0/24 - 1b"]
+        PrivA["Private Subnet 10.0.10.0/24 - 1a"]
+        PrivB["Private Subnet 10.0.11.0/24 - 1b"]
+        NAT["NAT Gateway"]
     end
-    Internet((Internet)) <--> IGW
+    Internet <--> IGW
     IGW <--> PubA
     IGW <--> PubB
     PubA --- NAT
@@ -145,13 +142,13 @@ Click an environment below to see its actual values:
 
 ```mermaid
 graph TB
-    subgraph VPC["acme-cloud-poc-vpc — 10.0.0.0/16"]
-        PubA["Public 10.0.0.0/24 (1a)"]
-        PubB["Public 10.0.1.0/24 (1b)"]
-        PrivA["Private 10.0.10.0/24 (1a)"]
-        PrivB["Private 10.0.11.0/24 (1b)"]
-        IGW[acme-cloud-poc-igw]
-        NAT[acme-cloud-poc-nat]
+    IGW["acme-cloud-poc-igw"]
+    subgraph VPC["acme-cloud-poc-vpc - 10.0.0.0/16"]
+        PubA["Public 10.0.0.0/24 - 1a"]
+        PubB["Public 10.0.1.0/24 - 1b"]
+        PrivA["Private 10.0.10.0/24 - 1a"]
+        PrivB["Private 10.0.11.0/24 - 1b"]
+        NAT["acme-cloud-poc-nat"]
     end
     IGW <--> PubA
     IGW <--> PubB
@@ -166,13 +163,13 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph VPC["acme-cloud-dev-vpc — 10.1.0.0/16"]
-        PubA["Public 10.1.0.0/24 (1a)"]
-        PubB["Public 10.1.1.0/24 (1b)"]
-        PrivA["Private 10.1.10.0/24 (1a)"]
-        PrivB["Private 10.1.11.0/24 (1b)"]
-        IGW[acme-cloud-dev-igw]
-        NAT[acme-cloud-dev-nat]
+    IGW["acme-cloud-dev-igw"]
+    subgraph VPC["acme-cloud-dev-vpc - 10.1.0.0/16"]
+        PubA["Public 10.1.0.0/24 - 1a"]
+        PubB["Public 10.1.1.0/24 - 1b"]
+        PrivA["Private 10.1.10.0/24 - 1a"]
+        PrivB["Private 10.1.11.0/24 - 1b"]
+        NAT["acme-cloud-dev-nat"]
     end
     IGW <--> PubA
     IGW <--> PubB
@@ -187,13 +184,13 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph VPC["acme-cloud-qa-vpc — 10.2.0.0/16"]
-        PubA["Public 10.2.0.0/24 (1a)"]
-        PubB["Public 10.2.1.0/24 (1b)"]
-        PrivA["Private 10.2.10.0/24 (1a)"]
-        PrivB["Private 10.2.11.0/24 (1b)"]
-        IGW[acme-cloud-qa-igw]
-        NAT[acme-cloud-qa-nat]
+    IGW["acme-cloud-qa-igw"]
+    subgraph VPC["acme-cloud-qa-vpc - 10.2.0.0/16"]
+        PubA["Public 10.2.0.0/24 - 1a"]
+        PubB["Public 10.2.1.0/24 - 1b"]
+        PrivA["Private 10.2.10.0/24 - 1a"]
+        PrivB["Private 10.2.11.0/24 - 1b"]
+        NAT["acme-cloud-qa-nat"]
     end
     IGW <--> PubA
     IGW <--> PubB
@@ -230,18 +227,18 @@ Same `modules/vpc/main.tf`, three separate VPCs, zero overlapping IP ranges — 
 ```mermaid
 graph TB
     subgraph AWS_IAM["IAM"]
-        ClusterRole[acme-cloud-poc-eks-cluster-role]
-        NodeRole[acme-cloud-poc-eks-node-role]
+        ClusterRole["acme-cloud-poc-eks-cluster-role"]
+        NodeRole["acme-cloud-poc-eks-node-role"]
     end
-    subgraph VPC["Private Subnets (from Phase 2)"]
-        Node1[EC2 node 1 - t3.micro]
-        Node2[EC2 node 2 - t3.micro]
+    subgraph VPC["Private Subnets - from Phase 2"]
+        Node1["EC2 node 1 - t3.micro"]
+        Node2["EC2 node 2 - t3.micro"]
     end
-    ClusterRole -->|AmazonEKSClusterPolicy| CP[EKS Control Plane<br/>acme-cloud-poc-eks]
-    NodeRole -->|WorkerNodePolicy + CNI + ECR ReadOnly| Node1
+    ClusterRole -->|"AmazonEKSClusterPolicy"| CP["EKS Control Plane<br/>acme-cloud-poc-eks"]
+    NodeRole -->|"WorkerNodePolicy + CNI + ECR ReadOnly"| Node1
     NodeRole --> Node2
-    Node1 -->|joins via kubelet| CP
-    Node2 -->|joins via kubelet| CP
+    Node1 -->|"joins via kubelet"| CP
+    Node2 -->|"joins via kubelet"| CP
 ```
 
 #### Pod density configuration
@@ -257,10 +254,10 @@ Same `modules/eks/` module, three separate clusters — each with its own contro
 
 ```mermaid
 graph TB
-    CP[acme-cloud-poc-eks<br/>control plane]
-    N1[node 1 - t3.micro]
-    N2[node 2 - t3.micro]
-    N3[node 3 - t3.micro]
+    CP["acme-cloud-poc-eks<br/>control plane"]
+    N1["node 1 - t3.micro"]
+    N2["node 2 - t3.micro"]
+    N3["node 3 - t3.micro"]
     CP --> N1
     CP --> N2
     CP --> N3
@@ -273,9 +270,9 @@ desired=3, min=1, max=4
 
 ```mermaid
 graph TB
-    CP[acme-cloud-dev-eks<br/>control plane]
-    N1[node 1 - t3.micro]
-    N2[node 2 - t3.micro]
+    CP["acme-cloud-dev-eks<br/>control plane"]
+    N1["node 1 - t3.micro"]
+    N2["node 2 - t3.micro"]
     CP --> N1
     CP --> N2
 ```
@@ -287,9 +284,9 @@ desired=2, min=1, max=3
 
 ```mermaid
 graph TB
-    CP[acme-cloud-qa-eks<br/>control plane]
-    N1[node 1 - t3.micro]
-    N2[node 2 - t3.micro]
+    CP["acme-cloud-qa-eks<br/>control plane"]
+    N1["node 1 - t3.micro"]
+    N2["node 2 - t3.micro"]
     CP --> N1
     CP --> N2
 ```
@@ -325,23 +322,23 @@ desired=2, min=1, max=3
 ```mermaid
 graph TB
     subgraph ECR["Amazon ECR"]
-        E1[frontend repo]
-        E2[backend repo]
-        E3[notification repo]
+        E1["frontend repo"]
+        E2["backend repo"]
+        E3["notification repo"]
     end
     subgraph SG["Security Groups"]
-        EksSg[EKS cluster SG<br/>sg-02080e57...]
-        RdsSg[RDS SG<br/>sg-0cc373db...]
+        EksSg["EKS cluster SG<br/>sg-02080e57..."]
+        RdsSg["RDS SG<br/>sg-0cc373db..."]
     end
-    subgraph RDS["Private Subnet"]
-        DB[(acme-cloud-poc-db<br/>Postgres 16.4)]
+    subgraph RDSsub["Private Subnet"]
+        DB[("acme-cloud-poc-db<br/>Postgres 16.4")]
     end
-    SM[Secrets Manager<br/>acme-cloud-poc-rds-credentials]
+    SM["Secrets Manager<br/>acme-cloud-poc-rds-credentials"]
 
-    NodeRole[eks-node-role] -->|pulls images| ECR
-    EksSg -->|allowed inbound 5432 only| RdsSg
+    NodeRole["eks-node-role"] -->|"pulls images"| ECR
+    EksSg -->|"allowed inbound 5432 only"| RdsSg
     RdsSg --> DB
-    DB -.credentials stored in.-> SM
+    DB -. "credentials stored in" .-> SM
 ```
 
 #### Running in all three environments
@@ -398,7 +395,7 @@ RDS: acme-cloud-qa-db (db.t3.micro)
 
 ```mermaid
 sequenceDiagram
-    participant GH as GitHub Actions<br/>(backend-service)
+    participant GH as GitHub Actions
     participant OIDC as GitHub OIDC token issuer
     participant STS as AWS STS
     participant Role as github-deploy-role
@@ -406,13 +403,13 @@ sequenceDiagram
     participant EKS as EKS Cluster RBAC
 
     GH->>OIDC: request short-lived token
-    OIDC-->>GH: signed token (sub=repo:org/backend-service:*)
-    GH->>STS: AssumeRoleWithWebIdentity(token)
-    STS->>Role: check trust policy (issuer + sub match?)
-    Role-->>STS: ✅ trusted
+    OIDC-->>GH: signed token (sub claim names the repo)
+    GH->>STS: AssumeRoleWithWebIdentity with token
+    STS->>Role: check trust policy (issuer and sub match?)
+    Role-->>STS: trusted
     STS-->>GH: temporary AWS credentials
     GH->>ECR: push image (ecr-push policy)
-    GH->>EKS: kubectl apply (via EKS Access Entry → EditPolicy)
+    GH->>EKS: kubectl apply (via EKS Access Entry and EditPolicy)
 ```
 
 #### Running in all three environments
@@ -476,23 +473,23 @@ This module also creates the **EKS cluster's own OIDC provider resource** itself
 ```mermaid
 graph TB
     subgraph EKS["EKS Cluster"]
-        SA[ServiceAccount<br/>aws-load-balancer-controller]
-        Pod1[Controller pod 1]
-        Pod2[Controller pod 2]
-        Ing[Ingress resource<br/>created later in Phase 8/9]
+        SA["ServiceAccount<br/>aws-load-balancer-controller"]
+        Pod1["Controller pod 1"]
+        Pod2["Controller pod 2"]
+        Ing["Ingress resource<br/>created later in Phase 8 and 9"]
     end
-    OIDC[EKS OIDC Provider<br/>cluster's own issuer]
-    Role[alb-controller-role]
-    Policy[Official AWS ELB/EC2 policy]
+    OIDC["EKS OIDC Provider<br/>cluster's own issuer"]
+    Role["alb-controller-role"]
+    Policy["Official AWS ELB/EC2 policy"]
 
-    SA -.annotated with role ARN.-> Role
+    SA -. "annotated with role ARN" .-> Role
     OIDC --> Role
     Role --> Policy
-    Pod1 -->|uses| SA
-    Pod2 -->|uses| SA
-    Ing -->|watched by| Pod1
-    Pod1 -->|creates via IRSA creds| ALB[Real ALB in AWS]
-    ALB -->|placed using subnet tags| Pub[Public subnets, Phase 2]
+    Pod1 -->|"uses"| SA
+    Pod2 -->|"uses"| SA
+    Ing -->|"watched by"| Pod1
+    Pod1 -->|"creates via IRSA creds"| ALB["Real ALB in AWS"]
+    ALB -->|"placed using subnet tags"| Pub["Public subnets - Phase 2"]
 ```
 
 #### Running in all three environments
@@ -549,30 +546,30 @@ Controls ALBs in: acme-cloud-qa-vpc only
 
 ```mermaid
 graph TB
-    subgraph Secrets["Phase 4 — Data"]
-        SM[Secrets Manager<br/>RDS credentials]
+    subgraph Secrets["Phase 4 - Data"]
+        SM["Secrets Manager<br/>RDS credentials"]
     end
-    subgraph IRSA["Phase 6 — Shared OIDC"]
-        EksOidc[EKS OIDC Provider]
+    subgraph IRSA["Phase 6 - Shared OIDC"]
+        EksOidc["EKS OIDC Provider"]
     end
-    subgraph ESO["Phase 7 — External Secrets"]
-        EsoRole[eso IAM role]
-        EsoPod[ESO pod]
-        CSS[ClusterSecretStore]
-        ExtSecret[ExternalSecret<br/>rds-credentials]
+    subgraph ESO["Phase 7 - External Secrets"]
+        EsoRole["eso IAM role"]
+        EsoPod["ESO pod"]
+        CSS["ClusterSecretStore"]
+        ExtSecret["ExternalSecret<br/>rds-credentials"]
     end
-    K8sSecret[(K8s Secret<br/>rds-credentials)]
-    Backend[backend-service<br/>Phase 8]
-    Notif[notification-service<br/>Phase 10]
+    K8sSecret[("K8s Secret<br/>rds-credentials")]
+    Backend["backend-service<br/>Phase 8"]
+    Notif["notification-service<br/>Phase 10"]
 
     EksOidc --> EsoRole
     EsoRole --> EsoPod
-    EsoPod -->|reads, via IRSA creds| SM
+    EsoPod -->|"reads, via IRSA creds"| SM
     EsoPod --> CSS
     CSS --> ExtSecret
-    ExtSecret -->|materializes| K8sSecret
-    Backend -.mounts.-> K8sSecret
-    Notif -.mounts, same Secret, no ESO changes.-> K8sSecret
+    ExtSecret -->|"materializes"| K8sSecret
+    Backend -. "mounts" .-> K8sSecret
+    Notif -. "mounts same Secret, no ESO changes" .-> K8sSecret
 ```
 
 #### Running in all three environments
@@ -634,29 +631,29 @@ Syncs into: acme-cloud-qa-eks's default namespace
 
 ```mermaid
 graph TB
-    User((User / curl))
+    User(("User / curl"))
     subgraph Pub["Public Subnet"]
-        ALB[Real ALB<br/>auto-provisioned by Phase 6 controller]
+        ALB["Real ALB<br/>auto-provisioned by Phase 6 controller"]
     end
     subgraph Priv["Private Subnet"]
-        Pod1[backend-service pod 1]
-        Pod2[backend-service pod 2]
-        RDS[(RDS Postgres)]
+        Pod1["backend-service pod 1"]
+        Pod2["backend-service pod 2"]
+        RDS[("RDS Postgres")]
     end
-    Secret[(K8s Secret<br/>rds-credentials<br/>from Phase 7)]
-    ECR[ECR: acme-cloud-poc-backend<br/>Phase 4]
-    GH[GitHub Actions<br/>OIDC via Phase 5 role]
+    Secret[("K8s Secret<br/>rds-credentials<br/>from Phase 7")]
+    ECR["ECR - acme-cloud-poc-backend<br/>Phase 4"]
+    GH["GitHub Actions<br/>OIDC via Phase 5 role"]
 
-    GH -->|push image| ECR
-    GH -->|kubectl apply| Pod1
-    ECR -->|node pulls image| Pod1
+    GH -->|"push image"| ECR
+    GH -->|"kubectl apply"| Pod1
+    ECR -->|"node pulls image"| Pod1
     ECR --> Pod2
-    User -->|GET/POST /api/*| ALB
+    User -->|"GET and POST /api"| ALB
     ALB --> Pod1
     ALB --> Pod2
-    Secret -.env vars.-> Pod1
-    Secret -.env vars.-> Pod2
-    Pod1 -->|SG-restricted 5432| RDS
+    Secret -. "env vars" .-> Pod1
+    Secret -. "env vars" .-> Pod2
+    Pod1 -->|"SG-restricted 5432"| RDS
     Pod2 --> RDS
 ```
 
@@ -682,25 +679,25 @@ graph TB
 
 ```mermaid
 graph TB
-    User((Browser))
+    User(("Browser"))
     subgraph Pub["Public Subnet"]
-        ALB[Shared ALB<br/>one IngressGroup]
+        ALB["Shared ALB<br/>one IngressGroup"]
     end
     subgraph Priv["Private Subnet"]
-        FPod1[frontend pod 1]
-        FPod2[frontend pod 2]
-        BPod1[backend pod 1]
-        BPod2[backend pod 2]
-        RDS[(RDS Postgres)]
+        FPod1["frontend pod 1"]
+        FPod2["frontend pod 2"]
+        BPod1["backend pod 1"]
+        BPod2["backend pod 2"]
+        RDS[("RDS Postgres")]
     end
 
-    User -->|GET /| ALB
-    User -->|GET/POST /api/*| ALB
-    ALB -->|order 10, catch-all| FPod1
+    User -->|"GET /"| ALB
+    User -->|"GET and POST /api"| ALB
+    ALB -->|"order 10, catch-all"| FPod1
     ALB --> FPod2
-    ALB -->|order 1, /api first| BPod1
+    ALB -->|"order 1, /api first"| BPod1
     ALB --> BPod2
-    FPod1 -.same-origin fetch /api.-> ALB
+    FPod1 -. "same-origin fetch to /api" .-> ALB
     BPod1 --> RDS
     BPod2 --> RDS
 ```
@@ -741,18 +738,18 @@ This is the deliberate proof of the platform's core design claim from `README.md
 ```mermaid
 graph TB
     subgraph Priv["Private Subnet"]
-        BPod[backend-service pods<br/>Phase 8]
-        NPod[notification-service pod<br/>Phase 10 — single replica]
-        RDS[(RDS Postgres<br/>orders + notification_state tables)]
+        BPod["backend-service pods<br/>Phase 8"]
+        NPod["notification-service pod<br/>Phase 10 - single replica"]
+        RDS[("RDS Postgres<br/>orders + notification_state tables")]
     end
-    Secret[(K8s Secret<br/>rds-credentials<br/>from Phase 7 — unchanged)]
-    ECR[ECR: acme-cloud-poc-notification<br/>created Phase 4, used here first]
+    Secret[("K8s Secret<br/>rds-credentials<br/>from Phase 7 - unchanged")]
+    ECR["ECR - acme-cloud-poc-notification<br/>created Phase 4, used here first"]
 
-    BPod -->|writes new rows| RDS
-    NPod -->|polls every 15s, id > last_notified| RDS
-    NPod -->|logs notification, advances counter| RDS
-    Secret -.env vars, same Secret as backend.-> NPod
-    ECR -.image pulled by node role, Phase 3.-> NPod
+    BPod -->|"writes new rows"| RDS
+    NPod -->|"polls every 15s for newer order ids"| RDS
+    NPod -->|"logs notification, advances counter"| RDS
+    Secret -. "env vars, same Secret as backend" .-> NPod
+    ECR -. "image pulled by node role, Phase 3" .-> NPod
 ```
 
 ### Phase 11 — Cluster Autoscaler + EBS CSI Driver + Prometheus/Grafana (verified under load)
@@ -793,35 +790,35 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph OIDC6["Phase 6 — Shared EKS OIDC Provider"]
-        EksOidc[EKS OIDC Provider]
+    subgraph OIDC6["Phase 6 - Shared EKS OIDC Provider"]
+        EksOidc["EKS OIDC Provider"]
     end
 
     subgraph CA["Cluster Autoscaler"]
-        CaRole[cluster-autoscaler-role]
-        CaPod[cluster-autoscaler pod]
+        CaRole["cluster-autoscaler-role"]
+        CaPod["cluster-autoscaler pod"]
     end
 
     subgraph EbsCsi["EBS CSI Driver"]
-        EbsRole[ebs-csi-role]
-        EbsAddon[aws-ebs-csi-driver addon]
-        Gp3[gp3 StorageClass<br/>default]
+        EbsRole["ebs-csi-role"]
+        EbsAddon["aws-ebs-csi-driver addon"]
+        Gp3["gp3 StorageClass<br/>default"]
     end
 
-    subgraph Mon["Monitoring — namespace: monitoring"]
-        Prom[Prometheus server]
-        Graf[Grafana]
-        PVC[(Prometheus PVC)]
+    subgraph Mon["Monitoring - namespace monitoring"]
+        Prom["Prometheus server"]
+        Graf["Grafana"]
+        PVC[("Prometheus PVC")]
     end
 
-    subgraph EKS["Phase 3 — EKS"]
-        ASG[Node group ASG<br/>auto-tagged k8s.io/cluster-autoscaler/*]
-        N3[3 nodes]
-        N4[+1 node under load]
+    subgraph EKS["Phase 3 - EKS"]
+        ASG["Node group ASG<br/>auto-tagged for cluster-autoscaler"]
+        N3["3 nodes"]
+        N4["+1 node under load"]
     end
 
-    subgraph Apps["Phase 8 — backend-service"]
-        Backend[backend-service pods<br/>scaled 2 to 150 to 2]
+    subgraph Apps["Phase 8 - backend-service"]
+        Backend["backend-service pods<br/>scaled 2 to 150 to 2"]
     end
 
     EksOidc --> CaRole
@@ -830,15 +827,15 @@ graph TB
     EbsRole --> EbsAddon
     EbsAddon --> Gp3
 
-    CaPod -->|discovers via tags, no hardcoded ASG| ASG
+    CaPod -->|"discovers via tags, no hardcoded ASG"| ASG
     ASG --> N3
-    Backend -->|150 replicas: pods Pending| CaPod
-    CaPod -->|scale_up| N4
-    Backend -.scaled back to 2, 10-20min cooldown.-> CaPod
+    Backend -->|"150 replicas, pods Pending"| CaPod
+    CaPod -->|"scale_up"| N4
+    Backend -. "scaled back to 2, 10-20min cooldown" .-> CaPod
 
-    Gp3 -->|bind| PVC
+    Gp3 -->|"bind"| PVC
     Prom --> PVC
-    Graf -->|data source| Prom
+    Graf -->|"data source"| Prom
 ```
 
 #### Running in all three environments
@@ -879,111 +876,111 @@ down: external-secrets -> monitoring -> cluster-autoscaler -> ebs-csi -> alb-con
 
 ```mermaid
 graph TB
-    subgraph GitHub["Phase 1 — GitHub"]
-        Repos[4 repos in acme-cloud-platform org]
+    subgraph GitHub["Phase 1 - GitHub"]
+        Repos["4 repos in acme-cloud-platform org"]
     end
 
-    subgraph OIDC5["Phase 5 — GitHub Trust"]
-        Provider[GitHub OIDC Provider]
-        DeployRole[github-deploy-role]
+    subgraph OIDC5["Phase 5 - GitHub Trust"]
+        Provider["GitHub OIDC Provider"]
+        DeployRole["github-deploy-role"]
     end
 
-    subgraph Network["Phase 2 — VPC"]
-        Pub[Public subnets: ALB, NAT]
-        Priv[Private subnets: EKS nodes, RDS]
+    subgraph Network["Phase 2 - VPC"]
+        Pub["Public subnets - ALB, NAT"]
+        Priv["Private subnets - EKS nodes, RDS"]
     end
 
-    subgraph Compute["Phase 3 — EKS"]
-        Cluster[EKS Cluster]
-        Nodes[Worker Nodes]
-        NodeRole[node-role]
-        ASG[Node group ASG<br/>auto-tagged for CA]
+    subgraph Compute["Phase 3 - EKS"]
+        Cluster["EKS Cluster"]
+        Nodes["Worker Nodes"]
+        NodeRole["node-role"]
+        ASG["Node group ASG<br/>auto-tagged for CA"]
     end
 
-    subgraph Data["Phase 4 — Data"]
-        ECRRepos[3 ECR repos]
-        RDS[(RDS Postgres)]
-        Secret[Secrets Manager]
+    subgraph Data["Phase 4 - Data"]
+        ECRRepos["3 ECR repos"]
+        RDS[("RDS Postgres")]
+        Secret["Secrets Manager"]
     end
 
-    subgraph OIDC6["Phase 6 — Cluster Trust (IRSA)"]
-        EksOidc[EKS OIDC Provider]
-        AlbRole[alb-controller-role]
-        AlbPods[Controller pods x2]
+    subgraph OIDC6["Phase 6 - Cluster Trust IRSA"]
+        EksOidc["EKS OIDC Provider"]
+        AlbRole["alb-controller-role"]
+        AlbPods["Controller pods x2"]
     end
 
-    subgraph ESO["Phase 7 — Secrets Sync"]
-        EsoRole[eso-role]
-        EsoPod[ESO pod]
-        K8sSecret[(K8s Secret<br/>rds-credentials)]
+    subgraph ESO["Phase 7 - Secrets Sync"]
+        EsoRole["eso-role"]
+        EsoPod["ESO pod"]
+        K8sSecret[("K8s Secret<br/>rds-credentials")]
     end
 
-    subgraph App["Phase 8+9 — Web-Facing App"]
-        BackendPods[backend-service pods x2, scaled to 150 in Phase 11]
-        FrontendPods[frontend-service pods x2]
-        RealALB[Shared Live ALB]
+    subgraph App["Phase 8 and 9 - Web-Facing App"]
+        BackendPods["backend-service pods x2, scaled to 150 in Phase 11"]
+        FrontendPods["frontend-service pods x2"]
+        RealALB["Shared Live ALB"]
     end
 
-    subgraph Worker["Phase 10 — Background Worker"]
-        NotifPod[notification-service pod x1<br/>no Service, no Ingress]
+    subgraph Worker["Phase 10 - Background Worker"]
+        NotifPod["notification-service pod x1<br/>no Service, no Ingress"]
     end
 
-    subgraph P11["Phase 11 — Autoscale + Storage + Observability"]
-        CaRole[cluster-autoscaler-role]
-        CaPod[cluster-autoscaler pod]
-        EbsRole[ebs-csi-role]
-        EbsAddon[EBS CSI addon]
-        Gp3[gp3 StorageClass]
-        Prom[Prometheus]
-        Graf[Grafana]
+    subgraph P11["Phase 11 - Autoscale + Storage + Observability"]
+        CaRole["cluster-autoscaler-role"]
+        CaPod["cluster-autoscaler pod"]
+        EbsRole["ebs-csi-role"]
+        EbsAddon["EBS CSI addon"]
+        Gp3["gp3 StorageClass"]
+        Prom["Prometheus"]
+        Graf["Grafana"]
     end
 
-    Repos -->|OIDC token| Provider
+    Repos -->|"OIDC token"| Provider
     Provider --> DeployRole
-    DeployRole -->|push images| ECRRepos
-    DeployRole -->|kubectl apply, via Access Entry| Cluster
-    NodeRole -->|pull images| ECRRepos
-    Nodes -->|query, SG-restricted| RDS
-    RDS -.creds.-> Secret
+    DeployRole -->|"push images"| ECRRepos
+    DeployRole -->|"kubectl apply, via Access Entry"| Cluster
+    NodeRole -->|"pull images"| ECRRepos
+    Nodes -->|"query, SG-restricted"| RDS
+    RDS -. "creds" .-> Secret
     Cluster --> Nodes
     Nodes -.-> Priv
-    Cluster -.control plane ENIs.-> Pub
+    Cluster -. "control plane ENIs" .-> Pub
     Cluster -.-> Priv
     EksOidc --> AlbRole
     AlbRole --> AlbPods
-    AlbPods -->|runs on| Nodes
-    AlbPods -->|creates| RealALB
+    AlbPods -->|"runs on"| Nodes
+    AlbPods -->|"creates"| RealALB
     EksOidc --> EsoRole
     EsoRole --> EsoPod
-    EsoPod -->|reads via IRSA| Secret
-    EsoPod -->|syncs into| K8sSecret
-    DeployRole -->|deploys| BackendPods
-    DeployRole -->|deploys| FrontendPods
-    DeployRole -->|kubectl apply, same pipeline as Phase 8/9| NotifPod
-    ECRRepos -->|image| BackendPods
-    ECRRepos -->|image| FrontendPods
-    ECRRepos -->|image| NotifPod
-    K8sSecret -.env vars.-> BackendPods
-    K8sSecret -.env vars, zero ESO changes.-> NotifPod
-    BackendPods -->|SG-restricted 5432, writes orders| RDS
-    NotifPod -->|SG-restricted 5432, polls orders| RDS
-    RealALB -->|order 1, /api| BackendPods
-    RealALB -->|order 10, /| FrontendPods
+    EsoPod -->|"reads via IRSA"| Secret
+    EsoPod -->|"syncs into"| K8sSecret
+    DeployRole -->|"deploys"| BackendPods
+    DeployRole -->|"deploys"| FrontendPods
+    DeployRole -->|"kubectl apply, same pipeline as Phase 8 and 9"| NotifPod
+    ECRRepos -->|"image"| BackendPods
+    ECRRepos -->|"image"| FrontendPods
+    ECRRepos -->|"image"| NotifPod
+    K8sSecret -. "env vars" .-> BackendPods
+    K8sSecret -. "env vars, zero ESO changes" .-> NotifPod
+    BackendPods -->|"SG-restricted 5432, writes orders"| RDS
+    NotifPod -->|"SG-restricted 5432, polls orders"| RDS
+    RealALB -->|"order 1, /api"| BackendPods
+    RealALB -->|"order 10, /"| FrontendPods
     RealALB -.-> Pub
-    FrontendPods -.same-origin fetch.-> RealALB
+    FrontendPods -. "same-origin fetch" .-> RealALB
 
     EksOidc --> CaRole
     EksOidc --> EbsRole
     CaRole --> CaPod
     EbsRole --> EbsAddon
     EbsAddon --> Gp3
-    CaPod -->|discovers via tags| ASG
+    CaPod -->|"discovers via tags"| ASG
     ASG --> Nodes
-    BackendPods -->|scaled up, pods Pending| CaPod
-    CaPod -->|scale_up/scale_down| Nodes
-    Prom -->|PVC bound via| Gp3
-    Graf -->|data source| Prom
-    Prom -.scrapes.-> Nodes
+    BackendPods -->|"scaled up, pods Pending"| CaPod
+    CaPod -->|"scale up and scale down"| Nodes
+    Prom -->|"PVC bound via"| Gp3
+    Graf -->|"data source"| Prom
+    Prom -. "scrapes" .-> Nodes
 ```
 
 ### Quick-reference: every ARN / ID we have so far
@@ -1028,51 +1025,51 @@ ECR notification:     338449997393.dkr.ecr.us-east-1.amazonaws.com/acme-cloud-po
 
 ```mermaid
 graph TB
-    subgraph Modules["modules/ — resource logic, written once"]
-        MVpc[vpc]
-        MEks[eks]
-        MRds[rds]
-        MEcr[ecr]
-        MIam[iam-oidc]
-        MAlb[alb-controller]
-        MEso[external-secrets]
-        MCa[cluster-autoscaler]
-        MEbs[ebs-csi]
-        MMon[monitoring]
+    subgraph Modules["modules/ - resource logic, written once"]
+        MVpc["vpc"]
+        MEks["eks"]
+        MRds["rds"]
+        MEcr["ecr"]
+        MIam["iam-oidc"]
+        MAlb["alb-controller"]
+        MEso["external-secrets"]
+        MCa["cluster-autoscaler"]
+        MEbs["ebs-csi"]
+        MMon["monitoring"]
     end
 
-    subgraph Root["live/terragrunt.hcl — inherited by every environment"]
-        Backend[generates backend.tf per module]
-        Provider[generates provider.tf per module]
+    subgraph Root["live/terragrunt.hcl - inherited by every environment"]
+        TgBackend["generates backend.tf per module"]
+        TgProvider["generates provider.tf per module"]
     end
 
-    subgraph POC["live/poc/ — RUNNING, Phase 11 applied — 10.0.0.0/16"]
-        PVpc[VPC]
-        PEks[EKS: 3 nodes, autoscaled]
-        PRds[(RDS)]
-        PApps[backend + frontend + notification pods]
-        PMon[Cluster Autoscaler + EBS CSI + Prometheus/Grafana]
+    subgraph POC["live/poc - RUNNING, Phase 11 applied - 10.0.0.0/16"]
+        PVpc["VPC"]
+        PEks["EKS: 3 nodes, autoscaled"]
+        PRds[("RDS")]
+        PApps["backend + frontend + notification pods"]
+        PMon["Cluster Autoscaler + EBS CSI + Prometheus and Grafana"]
     end
 
-    subgraph DEV["live/dev/ — RUNNING, Phase 11 pending — 10.1.0.0/16"]
-        DVpc[VPC]
-        DEks[EKS: 2 nodes]
-        DRds[(RDS)]
-        DApps[backend + frontend + notification pods]
+    subgraph DEV["live/dev - RUNNING, Phase 11 pending - 10.1.0.0/16"]
+        DVpc["VPC"]
+        DEks["EKS: 2 nodes"]
+        DRds[("RDS")]
+        DApps["backend + frontend + notification pods"]
     end
 
-    subgraph QA["live/qa/ — RUNNING, Phase 11 pending — 10.2.0.0/16"]
-        QVpc[VPC]
-        QEks[EKS: 2 nodes]
-        QRds[(RDS)]
-        QApps[backend + frontend + notification pods]
+    subgraph QA["live/qa - RUNNING, Phase 11 pending - 10.2.0.0/16"]
+        QVpc["VPC"]
+        QEks["EKS: 2 nodes"]
+        QRds[("RDS")]
+        QApps["backend + frontend + notification pods"]
     end
 
-    Root -.generates backend+provider for.-> POC
-    Root -.generates backend+provider for.-> DEV
-    Root -.generates backend+provider for.-> QA
+    Root -. "generates backend and provider for" .-> POC
+    Root -. "generates backend and provider for" .-> DEV
+    Root -. "generates backend and provider for" .-> QA
 
-    MVpc -.same module, different inputs.-> PVpc
+    MVpc -. "same module, different inputs" .-> PVpc
     MVpc -.-> DVpc
     MVpc -.-> QVpc
     MEks -.-> PEks
@@ -1081,9 +1078,9 @@ graph TB
     MRds -.-> PRds
     MRds -.-> DRds
     MRds -.-> QRds
-    MCa -.applied only here so far.-> PMon
-    MEbs -.applied only here so far.-> PMon
-    MMon -.applied only here so far.-> PMon
+    MCa -. "applied only here so far" .-> PMon
+    MEbs -. "applied only here so far" .-> PMon
+    MMon -. "applied only here so far" .-> PMon
 
     PEks --> PVpc
     PRds --> PVpc
